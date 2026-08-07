@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="min-h-screen bg-win98-teal p-4 md:p-6 text-sm text-black select-none relative overflow-hidden">
+<div class="min-h-screen bg-win98-teal p-4 md:p-6 text-sm text-black select-none relative overflow-hidden font-mono">
 
     <!-- shortcuts -->
     <div class="grid grid-flow-col auto-cols-max md:grid-flow-row md:auto-rows-max justify-start gap-4 md:gap-6 w-full md:w-24 mb-4 md:mb-0">
@@ -32,6 +32,15 @@
             </span>
         </div>
 
+        <div class="flex flex-col items-center justify-center text-center cursor-pointer group w-20 md:w-auto" onclick="openWindow('win-education')">
+            <div class="w-10 h-10 flex items-center justify-center text-2xl filter drop-shadow-md">
+                🎓
+            </div>
+            <span class="text-white text-xs mt-1 bg-black/30 px-1 group-focus:bg-win98-blue group-focus:outline-dotted group-focus:outline-1 truncate max-w-full">
+                Education.txt
+            </span>
+        </div>
+
         <div class="flex flex-col items-center justify-center text-center cursor-pointer group w-20 md:w-auto" onclick="openWindow('win-contact')">
             <div class="w-10 h-10 flex items-center justify-center text-2xl filter drop-shadow-md">
                 ✉️
@@ -42,7 +51,25 @@
         </div>
     </div>
 
-
+    <!-- welcome popup -->
+    <div id="win-welcome" class="window fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 md:w-96 bg-win98-gray p-1 shadow-win-out z-50 flex flex-col font-mono">
+        <div class="bg-win98-blue text-white px-2 py-1 flex justify-between items-center cursor-move window-header shrink-0">
+            <span class="font-bold flex items-center gap-1 truncate">🖥️ JessOS 97 Setup</span>
+            <button onclick="closeWindow('win-welcome')" class="bg-win98-gray text-black px-1.5 font-black border shadow-win-out active:shadow-win-in text-xs">X</button>
+        </div>
+        <div class="bg-win98-gray p-4 flex gap-4 items-center">
+            <div class="text-3xl shrink-0">💾</div>
+            <div class="text-xs space-y-2">
+                <p class="font-bold">Welcome to JessOS '97!</p>
+                <p>Feel free to explore my portfolio! Open folders and click program icons to inspect my projects, experience, and contact info.</p>
+            </div>
+        </div>
+        <div class="flex justify-end p-2 bg-win98-gray pt-0">
+            <button onclick="closeWindow('win-welcome')" class="bg-win98-gray text-black px-6 py-1 text-xs font-bold border-2 border-white shadow-win-out active:shadow-win-in focus:outline-dotted focus:outline-1">
+                OK
+            </button>
+        </div>
+    </div>
 
     <!-- about-->
     <div id="win-about" class="window hidden fixed md:absolute top-4 bottom-14 left-2 right-2 md:bottom-auto md:left-1/4 w-auto md:w-full md:max-w-md bg-win98-gray p-1 shadow-win-out z-10 flex flex-col">
@@ -53,24 +80,30 @@
         <div class="flex gap-2 text-xs py-1 px-1 border-b border-gray-400 shrink-0">
             <span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>H</u>elp</span>
         </div>
-        <div class="bg-white m-1 p-4 shadow-win-in flex-1 overflow-y-auto text-black font-mono">
+        <div class="bg-white m-1 p-4 shadow-win-in flex-1 overflow-y-auto text-black font-mono space-y-4">
             <p class="font-bold text-lg mb-2">Hi, I'm Jess!</p>
-        <p class="leading-relaxed">
-    I’m a full-stack developer who enjoys turning messy problems into clean, functional software.
-    My journey into tech started with curiosity and grew through years of experience in technical support,
-    IT solutions, and software development. Along the way, I discovered a passion for building tools
-    that make people’s work easier and more efficient. </p>
 
-   <p> I specialize in building web applications with Python, Django, JavaScript, and modern cloud technologies.
-    I’ve created everything from client portals and payment systems to automation tools that transform
-    complicated processes into simple, reliable workflows.
-       </p>
+            <p class="leading-relaxed">
+                I’m a full-stack developer who enjoys turning messy problems into clean, functional software.
+                My journey into tech started with curiosity and grew through years of experience in technical support,
+                IT solutions, and software development. Along the way, I discovered a passion for building tools
+                that make people’s work easier and more efficient.
+            </p>
 
-   <p>  When I’m not writing code, you can usually find me exploring new places, collecting retro consoles,
-    playing tennis, or starting my next project. </p>
+            <p class="leading-relaxed">
+                I specialize in building web applications with Python, Django, JavaScript, and modern cloud technologies.
+                I’ve created everything from client portals and payment systems to automation tools that transform
+                complicated processes into simple, reliable workflows.
+            </p>
 
-   <p>  Thanks for stopping by my little corner of the internet — feel free to look around and see what I’ve been building!
-</p>
+            <p class="leading-relaxed">
+                When I’m not writing code, you can usually find me exploring new places, collecting retro consoles,
+                playing tennis, or starting my next project.
+            </p>
+
+            <p class="leading-relaxed pt-2">
+                Thanks for stopping by my little corner of the internet — feel free to look around and see what I’ve been building!
+            </p>
         </div>
     </div>
 
@@ -80,12 +113,12 @@
             <span class="font-bold flex items-center gap-1">📁 C:\My_Projects</span>
             <button onclick="closeWindow('win-projects')" class="bg-win98-gray text-black px-1.5 font-black border shadow-win-out active:shadow-win-in text-xs">X</button>
         </div>
-        <div class="flex items-center gap-2 text-xs p-1 bg-win98-gray border-b border-gray-400 shrink-0">
+        <div class="flex items-center gap-2 text-xs p-1 bg-win98-gray border-b border-gray-400 shrink-0 font-mono">
             <span class="text-gray-500">Address</span>
             <div class="bg-white shadow-win-in px-2 py-0.5 flex-1 text-xs border truncate">C:\My_Projects</div>
         </div>
 
-        <div class="bg-white m-1 p-4 shadow-win-in flex-1 overflow-y-auto text-black">
+        <div class="bg-white m-1 p-4 shadow-win-in flex-1 overflow-y-auto text-black font-mono">
             <p class="text-xs text-gray-500 mb-3 hidden md:block">Double-click any program/folder icon below to execute.</p>
             <p class="text-xs text-gray-500 mb-3 md:hidden">Tap any program/folder icon below to execute.</p>
 
@@ -95,7 +128,7 @@
                      onclick="handleProjectClick(event, 'project-{{ project.id }}')"
                      ondblclick="openWindow('project-{{ project.id }}')">
                     <div class="text-3xl">💻</div>
-                    <span class="text-xs font-bold mt-1 text-black truncate max-w-full">
+                    <span class="text-xs font-mono mt-1 text-black truncate max-w-full">
                         {{ project.title }}
                     </span>
                 </div>
@@ -107,19 +140,111 @@
     </div>
 
     <!-- resume stuff -->
-    <div id="win-resume" class="window hidden fixed md:absolute top-4 bottom-14 left-2 right-2 md:bottom-auto md:left-1/3 w-auto md:w-full md:max-w-md bg-win98-gray p-1 shadow-win-out z-10 flex flex-col">
+    <div id="win-resume" class="window hidden fixed md:absolute top-4 bottom-14 left-2 right-2 md:bottom-auto md:left-1/3 w-auto md:w-full md:max-w-lg bg-win98-gray p-1 shadow-win-out z-10 flex flex-col">
         <div class="bg-win98-blue text-white px-2 py-1 flex justify-between items-center cursor-move window-header shrink-0">
             <span class="font-bold flex items-center gap-1">📄 Resume.txt</span>
             <button onclick="closeWindow('win-resume')" class="bg-win98-gray text-black px-1.5 font-black border shadow-win-out active:shadow-win-in text-xs">X</button>
         </div>
-        <div class="bg-white m-1 p-4 shadow-win-in flex-1 overflow-y-auto text-black font-mono">
-            <h3 class="font-bold text-base border-b border-black pb-1">EXPERIENCE</h3>
-            <p class="font-bold text-xs mt-2">Full Stack / Cloud Software Developer | Present</p>
-            <ul class="list-disc pl-4 text-xs mt-1 space-y-1">
-                <li>Results-driven Software Developer with proven expertise in designing, building, and deploying scalable web applications and cloud infrastructure.</li>
-                <li>Specialized in Python/Django backend development, PostgreSQL database management, and Google Cloud Platform (GCP) architecture.</li>
-                <li>Experienced in implementing secure API integrations, payment processing workflows, and automated pipeline deployments.</li>
-            </ul>
+        <div class="flex gap-2 text-xs py-1 px-1 border-b border-gray-400 shrink-0 font-mono">
+            <span><u>F</u>ile</span>
+            <span><u>E</u>dit</span>
+            <span><u>V</u>iew</span>
+            <span><u>H</u>elp</span>
+        </div>
+        <div class="bg-white m-1 p-4 shadow-win-in flex-1 overflow-y-auto text-black font-mono space-y-4">
+
+            <!-- experience  -->
+            <div>
+                <h3 class="font-bold text-sm border-b border-black pb-1 mb-2">EXPERIENCE</h3>
+
+                <!-- full stack -->
+                <div class="mb-4">
+                    <div class="flex justify-between items-baseline font-bold text-xs">
+                        <span>Full Stack / Cloud Software Developer</span>
+                        <span class="text-gray-600">Present</span>
+                    </div>
+                    <ul class="list-disc pl-4 text-xs mt-1 space-y-1">
+                        <li>Results-driven Software Developer with proven expertise in designing, building, and deploying scalable web applications and cloud infrastructure.</li>
+                        <li>Specialized in Python/Django backend development, PostgreSQL database management, and Google Cloud Platform (GCP) architecture.</li>
+                        <li>Experienced in implementing secure API integrations, payment processing workflows, and automated pipeline deployments.</li>
+                    </ul>
+                </div>
+
+                <!-- solutions -->
+                <div class="mb-4">
+                    <div class="flex justify-between items-baseline font-bold text-xs">
+                        <span>IT Solutions Specialist</span>
+                    </div>
+                    <p class="text-xs leading-relaxed mt-1">
+                        Collaborated with cross-functional teams in an agile environment to design, develop, and support custom software solutions that improved business operations. Built REST APIs, automated workflows with Python, troubleshot complex technical issues, and delivered scalable solutions bridging business needs with technology.
+                    </p>
+                    <ul class="list-disc pl-4 text-xs mt-1 space-y-1">
+                        <li>Strengthened core expertise in backend development, process optimization, and enterprise application support.</li>
+                        <li>Worked closely with stakeholders to translate business requirements into efficient automated tools.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- tech & IT -->
+            <div>
+                <h3 class="font-bold text-sm border-b border-black pb-1 mb-2">TECHNICAL SUPPORT & IT ROLES</h3>
+                <p class="text-xs mb-2">
+                    Provided technical support, systems troubleshooting, and end-user solutions across corporate, higher education, and tech environments:
+                </p>
+                <ul class="list-disc pl-4 text-xs space-y-1">
+                    <li><strong class="font-bold">TikTok</strong> – Technical Support & Operations</li>
+                    <li><strong class="font-bold">Specialty Dental Brands</strong> – IT Support Specialist</li>
+                    <li><strong class="font-bold">The Onin Group</strong> – IT Technical Support</li>
+                    <li><strong class="font-bold">Auburn University OIT Help Desk</strong> – Student Technical Assistant</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- education info -->
+    <div id="win-education" class="window hidden fixed md:absolute top-4 bottom-14 left-2 right-2 md:bottom-auto md:left-1/4 w-auto md:w-full md:max-w-md bg-win98-gray p-1 shadow-win-out z-10 flex flex-col font-mono">
+        <div class="bg-win98-blue text-white px-2 py-1 flex justify-between items-center cursor-move window-header shrink-0">
+            <span class="font-bold flex items-center gap-1 truncate">🎓 Education.txt</span>
+            <button onclick="closeWindow('win-education')" class="bg-win98-gray text-black px-1.5 font-black border shadow-win-out active:shadow-win-in text-xs">X</button>
+        </div>
+        <div class="flex gap-2 text-xs py-1 px-1 border-b border-gray-400 shrink-0">
+            <span><u>F</u>ile</span>
+            <span><u>E</u>dit</span>
+            <span><u>V</u>iew</span>
+            <span><u>H</u>elp</span>
+        </div>
+        <div class="bg-white m-1 p-4 shadow-win-in flex-1 overflow-y-auto text-black font-mono space-y-4">
+            <div>
+                <h3 class="font-bold text-sm border-b border-black pb-1 mb-3">EDUCATION & DEGREES</h3>
+
+                <div class="mb-4">
+                    <div class="flex justify-between items-baseline font-bold text-xs">
+                        <span>Auburn University</span>
+                        <span class="text-gray-600 font-normal">Aug 2016 – Dec 2018</span>
+                    </div>
+                    <p class="text-xs text-win98-blue font-bold mt-0.5">Bachelor of Arts - BA</p>
+                    <p class="text-xs text-gray-700">Public Relations </p>
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex justify-between items-baseline font-bold text-xs">
+                        <span>Wallace State Community College</span>
+                        <span class="text-gray-600 font-normal">2019 – 2020</span>
+                    </div>
+                    <p class="text-xs text-win98-blue font-bold mt-0.5">Associate of Arts and Sciences - AAS</p>
+                    <p class="text-xs text-gray-700">Mobile Web Technology</p>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-baseline font-bold text-xs">
+                        <span>Wallace State Community College</span>
+                        <span class="text-gray-600 font-normal">2014 – 2016</span>
+                    </div>
+                    <p class="text-xs text-win98-blue font-bold mt-0.5">General Studies</p>
+                    <p class="text-xs text-gray-600 mt-1"><em>Societies:</em> Phi Theta Kappa</p>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -133,40 +258,93 @@
             <p class="text-xs mb-3">Shoot me an email, or check out my networks:</p>
             <div class="space-y-2 text-xs">
                 <div>📬 <strong class="underline">Email:</strong> jwallcodes@gmail.com</div>
-                <div>🖥️ <strong class="underline">GitHub:</strong> https://github.com/jwallaballa</div>
+                <div>
+                    🖥️ <strong class="underline">GitHub:</strong>
+                    <a
+                        href="https://github.com/jwallaballa"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-blue-700 underline hover:text-blue-900"
+                    >
+                        github.com/jwallaballa
+                    </a>
+                </div>
+                <div>
+                    💼 <strong class="underline">LinkedIn:</strong>
+                    <a
+                        href="https://www.linkedin.com/in/jessicaraewall/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-blue-700 underline hover:text-blue-900"
+                    >
+                        linkedin.com/in/jessicaraewall
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- projects -->
+    <!-- project windows -->
     {% for project in projects %}
     <div id="project-{{ project.id }}" class="window hidden fixed md:absolute top-8 bottom-16 left-4 right-4 md:bottom-auto md:left-1/3 w-auto md:w-full md:max-w-sm bg-win98-gray p-1 shadow-win-out z-20 flex flex-col">
         <div class="bg-win98-blue text-white px-2 py-1 flex justify-between items-center cursor-move window-header shrink-0">
             <span class="font-bold flex items-center gap-1 truncate">💻 {{ project.title }}.exe</span>
             <button onclick="closeWindow('project-{{ project.id }}')" class="bg-win98-gray text-black px-1.5 font-black border shadow-win-out active:shadow-win-in text-xs">X</button>
         </div>
-        <div class="flex gap-2 text-xs py-1 px-1 border-b border-gray-400 shrink-0">
+        <div class="flex gap-2 text-xs py-1 px-1 border-b border-gray-400 shrink-0 font-mono">
             <span><u>F</u>ile</span>
             <span><u>V</u>iew</span>
             <span class="text-gray-500 truncate">Timeline: {{ project.timeline }}</span>
         </div>
-        <div class="bg-white m-1 p-4 shadow-win-in flex-1 overflow-y-auto text-black">
+        <div class="bg-white m-1 p-4 shadow-win-in flex-1 overflow-y-auto text-black font-mono">
             <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">{{ project.role }}</div>
-            <h2 class="text-xl font-bold mb-2">{{ project.subtitle }}</h2>
+            <h2 class="text-base font-bold mb-2">{{ project.subtitle }}</h2>
             <hr class="border-t border-dashed border-gray-300 my-2" />
             <p class="text-xs leading-relaxed">{{ project.description|linebreaksbr }}</p>
         </div>
-        <div class="flex justify-between items-center mt-1 px-1 text-xs shrink-0">
+        <div class="flex justify-between items-center mt-1 px-1 text-xs font-mono shrink-0">
             <div class="shadow-win-in px-2 py-0.5 bg-win98-gray w-full mr-1 truncate">Ready</div>
             <div class="shadow-win-in px-2 py-0.5 bg-win98-gray whitespace-nowrap font-bold text-win98-blue">{{ project.impact_metric }}</div>
         </div>
     </div>
     {% endfor %}
 
+    <!-- start menu -->
+    <div id="start-menu" class="hidden fixed bottom-10 left-1 w-48 bg-win98-gray p-1 shadow-win-out z-50 font-mono text-xs select-none">
+        <div class="bg-win98-blue text-white px-2 py-1 font-bold mb-1 flex items-center gap-2">
+            <span>🖥️</span> <span>JessOS '97</span>
+        </div>
+        <div class="space-y-0.5">
+            <button onclick="openWindow('win-about'); toggleStartMenu();" class="w-full text-left px-2 py-1 hover:bg-win98-blue hover:text-white flex items-center gap-2">
+                ℹ️ <span>About Me</span>
+            </button>
+            <button onclick="openWindow('win-projects'); toggleStartMenu();" class="w-full text-left px-2 py-1 hover:bg-win98-blue hover:text-white flex items-center gap-2">
+                📁 <span>My Projects</span>
+            </button>
+            <button onclick="openWindow('win-resume'); toggleStartMenu();" class="w-full text-left px-2 py-1 hover:bg-win98-blue hover:text-white flex items-center gap-2">
+                📄 <span>Resume</span>
+            </button>
+            <div class="border-t border-gray-400 my-1"></div>
+            <button onclick="triggerShutdown(); toggleStartMenu();" class="w-full text-left px-2 py-1 hover:bg-win98-blue hover:text-white flex items-center gap-2">
+                🔌 <span>Shut Down...</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- shutdown overlay -->
+    <div id="shutdown-screen" class="hidden fixed inset-0 bg-black z-50 flex flex-col items-center justify-center text-center p-4 select-none font-mono">
+        <p class="text-amber-500 text-lg md:text-2xl font-bold mb-6 tracking-wide animate-pulse">
+            It is now safe to turn off your computer.
+        </p>
+        <button onclick="rebootSystem()" class="bg-win98-gray text-black border-2 border-white px-4 py-2 font-bold shadow-win-out active:shadow-win-in text-xs">
+            🔄 Restart JessOS
+        </button>
+    </div>
+
     <!-- windows taskbar -->
-    <div class="fixed bottom-0 left-0 right-0 h-10 bg-win98-gray border-t-2 border-white shadow-win-out flex items-center justify-between px-1 z-50">
+    <div class="fixed bottom-0 left-0 right-0 h-10 bg-win98-gray border-t-2 border-white shadow-win-out flex items-center justify-between px-1 z-40 font-mono">
         <div class="flex items-center gap-2 min-w-0">
-            <button class="font-bold bg-win98-gray px-3 py-1 flex items-center gap-1 border-2 border-white shadow-win-out active:shadow-win-in font-black shrink-0">
+            <button onclick="toggleStartMenu()" class="font-bold bg-win98-gray px-3 py-1 flex items-center gap-1 border-2 border-white shadow-win-out active:shadow-win-in font-black shrink-0">
                 🏁 Start
             </button>
             {% if latest_thought %}
@@ -181,8 +359,8 @@
             <span class="hidden sm:inline">🔊</span> 🕒 <span id="desktop-clock">12:00 PM</span>
         </div>
     </div>
-</div>
 
+</div>
 
 <script>
 let topZIndex = 30;
@@ -207,24 +385,93 @@ function bringToFront(element) {
     element.style.zIndex = topZIndex;
 }
 
-
 function handleProjectClick(event, windowId) {
     if (window.innerWidth < 768) {
         openWindow(windowId);
     }
 }
 
+function toggleStartMenu() {
+    const menu = document.getElementById('start-menu');
+    if (menu) menu.classList.toggle('hidden');
+}
+
+function triggerShutdown() {
+    const shutdown = document.getElementById('shutdown-screen');
+    if (shutdown) shutdown.classList.remove('hidden');
+}
+
+function rebootSystem() {
+    const shutdown = document.getElementById('shutdown-screen');
+    if (shutdown) shutdown.classList.add('hidden');
+}
+
+// Close start menu when clicking outside
+document.addEventListener('click', (e) => {
+    const menu = document.getElementById('start-menu');
+    const startBtn = e.target.closest('button[onclick*="toggleStartMenu"]');
+    if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !startBtn) {
+        menu.classList.add('hidden');
+    }
+});
+
 document.querySelectorAll('.window').forEach(win => {
-    win.addEventListener('mousedown', () => {
+    win.addEventListener('mousedown', () => bringToFront(win));
+    win.addEventListener('touchstart', () => bringToFront(win));
+
+    const header = win.querySelector('.window-header');
+    if (!header) return;
+
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let initialLeft = 0;
+    let initialTop = 0;
+
+    header.addEventListener('mousedown', (e) => {
+        if (e.target.tagName === 'BUTTON') return;
+        if (window.innerWidth < 768) return;
+
+        isDragging = true;
         bringToFront(win);
-    });
-    win.addEventListener('touchstart', () => {
-        bringToFront(win);
+
+        const rect = win.getBoundingClientRect();
+        win.style.transform = 'none';
+        win.style.left = `${rect.left}px`;
+        win.style.top = `${rect.top}px`;
+        win.style.right = 'auto';
+        win.style.bottom = 'auto';
+
+        startX = e.clientX;
+        startY = e.clientY;
+        initialLeft = rect.left;
+        initialTop = rect.top;
+
+        const onMouseMove = (moveEvent) => {
+            if (!isDragging) return;
+            const deltaX = moveEvent.clientX - startX;
+            const deltaY = moveEvent.clientY - startY;
+
+            win.style.left = `${initialLeft + deltaX}px`;
+            win.style.top = `${initialTop + deltaY}px`;
+        };
+
+        const onMouseUp = () => {
+            isDragging = false;
+            document.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('mouseup', onMouseUp);
+        };
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
     });
 });
 
 setInterval(() => {
-    document.getElementById('desktop-clock').innerText = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    const clockEl = document.getElementById('desktop-clock');
+    if (clockEl) {
+        clockEl.innerText = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    }
 }, 1000);
 </script>
 {% endblock %}

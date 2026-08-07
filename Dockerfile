@@ -1,8 +1,9 @@
+FROM python:3.12-slim
+
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 WORKDIR /data
-
 
 RUN apt-get update && apt-get install -y \
     python3-pip \
@@ -23,5 +24,4 @@ RUN pip install --no-cache-dir --upgrade -r /data/requirements.txt
 
 COPY . /data/
 
-
-CMD exec gunicorn --bind :50052 --workers 2 --timeout 180 --log-file=- --log-level=info --preload base.wsgi:application
+CMD gunicorn --bind 0.0.0.0:${PORT:-8000} --workers 1 --threads 8 base.wsgi:application
