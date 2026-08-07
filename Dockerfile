@@ -24,4 +24,4 @@ RUN pip install --no-cache-dir --upgrade -r /data/requirements.txt
 
 COPY . /data/
 
-CMD exec gunicorn --bind 0.0.0.0:${PORT:-8000} --workers 1 --threads 8 myproject.wsgi:application
+CMD gunicorn --bind 0.0.0.0:${PORT:-8000} --workers 1 --threads 8 myproject.wsgi:application
